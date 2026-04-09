@@ -10,14 +10,14 @@ This project follows modern Microsoft Dynamics 365 Business Central standards. A
 
 ## 1. Identity & Integrity (Correctness)
 - **Namespaces:** Every file MUST start with: `RIB.{CustomerName}.{Area}` or `RIB.Modules.{ModuleName}.{Area}`.
-- **Prefixing:** Use the prefix `RIB` for all own objects, fields, and variables to avoid collisions.
+- **Prefixing:** The prefix and/or suffix (affix) MUST be taken from the `AppSourceCop.json` (`mandatoryAffixes`) of the respective app for all own objects, fields, and variables to avoid collisions.
 - **File Naming:** Standard: `ObjectPrefix.ObjectName.ObjectType.al` (e.g., `RIB.SalesHeader.TableExt.al`).
 - **Target:** Business Central Cloud (latest stable runtime).
 - **Paradigm:** Use Event-based architecture. Prioritize `EventSubscribers` over Base App modifications.
 
 ## 2. Naming Conventions
 - **Meaningful Names:** Variables must be self-explanatory (e.g., `CustomerRec` instead of `Cust`).
-- **Temporary Records:** Always suffix with `Temp` (e.g., `RIBSalesLineTemp`).
+- **Temporary Records:** Always suffix with `Temp` (e.g., `TempSalesLine`).
 - **Booleans:** Prefix with a verb (e.g., `IsProcessed`, `HasEntries`).
 - **Interfaces:** Prefix with `I` (e.g., `IRIBDiscountCalc`).
 - **Event Subscribers:** Pattern: `[Internal/External]OnAfter[Action][Source]`.

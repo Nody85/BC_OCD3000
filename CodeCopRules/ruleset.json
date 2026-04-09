@@ -1,5 +1,11 @@
 {
     "name": "Custom Ruleset",
     "description": "Custom rules for code analysis",
-    "rules": []
+    "rules": [
+        {
+            "id": "AS0092",
+            "action": "None",
+            "justification": "Justification"
+        }
+    ]
 }

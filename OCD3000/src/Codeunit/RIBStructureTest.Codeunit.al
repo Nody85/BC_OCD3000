@@ -1,5 +1,6 @@
-namespace RIB.STV.Test;
+﻿namespace RIB.STV.Test;
 
+using OCD;
 using System.Apps;
 using System.Reflection;
 
@@ -16,17 +17,18 @@ codeunit 90000 "RIB Structure Test"
         RIBPrefixViolationsErr: Label 'RIB Prefix Violations found:\';
         RunObjectIDMismatchErr: Label '- RunObjectID-Abweichung bei "%1"', Comment = '%1 = Action Name';
         RunObjectTypeMismatchErr: Label '- RunObjectType-Abweichung bei "%1"', Comment = '%1 = Action Name';
+        InconsistencyHeaderErr: Label '--- Inkonsistenzen bei Page %1 (Liste) und %2 (Karte) ---', Comment = '%1 = ListPageID, %2 = CardPageID';
 
     [Test]
     procedure TestPageActionsConsistency()
     var
+        AllObjWithCaption: Record AllObjWithCaption;
+        NavAppInstalledApp: Record "NAV App Installed App";
+        PageMetadata: Record "Page Metadata";
         i: Integer;
         ErrorList: List of [Text];
-        ErrorMessage: Text;
         IgnoredActions: List of [Text];
-        NavAppInstalledApp: Record "NAV App Installed App";
-        AllObjWithCaption: Record AllObjWithCaption;
-        PageMetadata: Record "Page Metadata";
+        ErrorMessage: Text;
         TargetPublisher: Text;
     begin
         // Ausnahmen geleert - können bei Bedarf app-spezifisch gefüllt werden
@@ -133,8 +135,8 @@ codeunit 90000 "RIB Structure Test"
     var
         AllObjWithCaption: Record AllObjWithCaption;
         ViolationList: List of [Text];
-        ViolationText: Text;
         PrefixFilter: Text;
+        ViolationText: Text;
     begin
         PrefixFilter := '@RIB*';
         OnBeforeGetPrefixFilter(PrefixFilter);
@@ -156,8 +158,8 @@ codeunit 90000 "RIB Structure Test"
     var
         PageActionCard: Record "Page Action";
         PageActionList: Record "Page Action";
-        CommonActionsList: List of [Text];
         StartErrorCount: Integer;
+        CommonActionsList: List of [Text];
     begin
         StartErrorCount := ErrorList.Count();
 
@@ -187,7 +189,7 @@ codeunit 90000 "RIB Structure Test"
 
         // Wenn bei diesem Page-Paar Fehler gefunden wurden, fügen wir eine Überschrift ein
         if ErrorList.Count() > StartErrorCount then
-            ErrorList.Insert(StartErrorCount + 1, StrSubstNo('--- Inkonsistenzen bei Page %1 (Liste) und %2 (Karte) ---', ListPageID, CardPageID));
+            ErrorList.Insert(StartErrorCount + 1, StrSubstNo(InconsistencyHeaderErr, ListPageID, CardPageID));
     end;
 
     local procedure GetTargetPublisher(): Text

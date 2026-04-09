@@ -8,7 +8,7 @@
   "privacyStatement": "",
   "EULA": "",
   "help": "",
-  "url": "",
+  "url": "https://github.com/Nody85/BC_OCD3000",
   "logo": "",
   "dependencies": [],
   "screenshots": [],
@@ -27,6 +27,7 @@
   },
   "runtime": "16.0",
   "features": [
-    "NoImplicitWith"
+    "NoImplicitWith",
+    "TranslationFile"
   ]
 }

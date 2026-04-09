@@ -1,3 +1,4 @@
+namespace OCD;
 table 90000 "OCD Setup"
 {
     DataClassification = CustomerContent;
