@@ -1,0 +1,5 @@
+# Exclude AL packages for Gemini Code Assist
+_common/.alpackages/
+_common/
+# Exclude AL compiler cache
+.alcache/

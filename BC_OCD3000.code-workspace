@@ -1,0 +1,81 @@
+{
+	"folders": [
+		{
+			"path": ".alpackages"
+		},
+		{
+			"path": ".gemini"
+		},
+		{
+			"path": "_common"
+		},
+		{
+			"path": "CodeCopRules"
+		},
+		{
+			"path": "OCD3000"
+		},
+		{
+			"path": "OCD3000_Customization"
+		}
+	],
+	"settings": {
+		"al.packageCachePath": "../_common/.alpackages",
+		"al.ruleSetPath": "../CodeCopRules/ruleset.json",
+		"al.compilationOptions": {
+			"maxDegreeOfParallelism": 2,
+			"parallel": true,
+			"outFolder": "..//_common/compile"
+		},
+		"al.enableCodeAnalysis": true,
+		"al.codeAnalyzers": [
+			"${AppSourceCop}",
+			"${CodeCop}",
+			"${UICop}"
+		],
+		"geminicodeassist.agentYoloMode": true,
+		"mcp": {
+			"servers": {
+				"bc-code-intel": {
+					"type": "stdio",
+					"command": "npx",
+					"args": [
+						"bc-code-intelligence-mcp"
+					]
+				}
+			},
+			"inputs": []
+		}
+	},
+	"launch": {
+		"version": "0.2.0",
+		"configurations": [
+			{
+				"name": "Local Docker",
+				"type": "al",
+				"request": "launch",
+				"environmentType": "Sandbox",
+				"server": "http://bc28test/",
+				"port": 7049,
+				"serverInstance": "BC",
+				"tenant": "default",
+				"authentication": "UserPassword",
+				"breakOnError": "All",
+				"breakOnRecordWrite": "None",
+				"launchBrowser": true,
+				"enableSqlInformationDebugger": true,
+				"enableLongRunningSqlStatements": true,
+				"longRunningSqlStatementsThreshold": 500,
+				"numberOfSqlStatements": 10,
+				"usePublicURLFromServer": true,
+				"useMcpServerForDebugging": true
+			}
+		],
+		"compounds": []
+	},
+	"extensions": {
+		"recommendations": [
+			"arthurvdv.alcops"
+		]
+	}
+}

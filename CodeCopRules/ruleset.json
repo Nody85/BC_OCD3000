@@ -1,0 +1,5 @@
+{
+    "name": "Custom Ruleset",
+    "description": "Custom rules for code analysis",
+    "rules": []
+}

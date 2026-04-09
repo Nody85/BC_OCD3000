@@ -1,0 +1,39 @@
+{
+  "id": "b64dcd6d-9b69-4747-a3ea-cd429729e179",
+  "name": "OCD3000_Customization",
+  "publisher": "Erik Anders",
+  "version": "1.0.0.0",
+  "brief": "",
+  "description": "",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [
+    {
+      "id": "31036c94-564b-468d-9fac-af26ec9279d8",
+      "version": "1.0.0.0",
+      "name": "OCD3000 Test",
+      "publisher": "Erik Anders"
+    }
+  ],
+  "screenshots": [],
+  "platform": "27.0.0.0",
+  "application": "27.0.0.0",
+  "idRanges": [
+    {
+      "from": 95001,
+      "to": 99999
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "16.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}
